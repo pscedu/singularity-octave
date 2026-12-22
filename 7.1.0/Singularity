@@ -11,6 +11,10 @@ From: gnuoctave/octave:7.1.0
 
 %post
     apt-get update
-    apt-get install -y gnuplot pandoc vim imagemagick gnuplot ffmpeg
+    apt-get install -y gnuplot pandoc vim imagemagick ffmpeg
     apt-get clean
     apt-get autoclean
+    rm -rf /var/lib/apt/lists/*
+
+%runscript
+    exec octave-cli "$@"
